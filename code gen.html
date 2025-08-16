@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مولد الرمز العشوائي</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom font import for Arabic, Inter for a clean look */
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;600;700&display=swap');
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #1e0a4f, #0d0628);
+        }
+
+        .card-bg {
+            background-color: rgba(31, 25, 62, 0.4); /* Semi-transparent background */
+            backdrop-filter: blur(10px); /* Glassmorphic effect */
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .gradient-border {
+            border: 2px solid transparent;
+            background-clip: padding-box, border-box;
+            background-origin: padding-box, border-box;
+            background-image: linear-gradient(to right, #1f144e, #180d3d), linear-gradient(135deg, #8b5cf6, #3b82f6, #10b981);
+        }
+
+        .glow-button {
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.7); /* Purple glow */
+        }
+
+        .glow-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.9); /* Blue glow on hover */
+        }
+
+        .congratulations-message {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+        }
+
+        .congratulations-message.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <!-- Main container for the card -->
+    <div class="card-bg p-8 sm:p-12 rounded-[30px] shadow-2xl max-w-lg w-full text-center border-4 border-[#8b5cf6]/50">
+        
+        <!-- Main heading with company name and gradient text -->
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-white mb-2" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">
+            الامل للترجمة المعتمدة
+        </h1>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-6" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">
+            رمز الخصم
+        </h2>
+        
+        <p class="text-gray-300 mb-8">
+            احصل على خصم 10% على خدمة الترجمة. انقر على الزر أدناه لإنشاء رمز الخصم الفريد الخاص بك.
+        </p>
+
+        <!-- Container for the generated code and date -->
+        <div id="code-and-date-container" class="bg-[#1f144e] p-4 sm:p-6 rounded-2xl shadow-inner mb-8 border-2 border-purple-600/50 transition-all duration-300">
+            <div id="code-display" class="text-purple-400 text-2xl sm:text-3xl font-bold tracking-wide break-words">
+                انقر لإنشاء
+            </div>
+            <div id="date-display" class="text-gray-400 text-sm mt-2"></div>
+        </div>
+
+        <!-- Button to trigger code generation -->
+        <button id="generate-btn" class="w-full text-white font-semibold py-3 px-6 rounded-2xl shadow-md focus:outline-none focus:ring-4 focus:ring-purple-500 focus:ring-offset-2 focus:ring-offset-gray-900 glow-button" style="background: linear-gradient(45deg, #8b5cf6, #3b82f6);">
+            إنشاء رمز الخصم
+        </button>
+
+        <!-- Congratulations message container -->
+        <div id="congratulations-message" class="congratulations-message mt-8 p-6 bg-[#1f144e] rounded-2xl border-2 border-green-500/50 text-white text-center">
+            <h3 class="text-xl font-bold text-green-400 mb-2">تهانينا!</h3>
+            <p class="text-sm text-gray-300 leading-relaxed mb-4">لقد حصلت على خصم 10% على خدمتك.</p>
+            <p class="text-sm text-gray-300 leading-relaxed">
+                يرجى التقاط صورة للشاشة لهذا الرمز واستخدامه. هذا الرمز صالح لمدة شهر واحد من تاريخ الإنشاء.
+            </p>
+        </div>
+        
+    </div>
+
+    <script>
+        // Get the necessary DOM elements
+        const generateBtn = document.getElementById('generate-btn');
+        const codeDisplay = document.getElementById('code-display');
+        const dateDisplay = document.getElementById('date-display');
+        const congratulationsMessage = document.getElementById('congratulations-message');
+        
+        /**
+         * Generates a random alphanumeric code of a specified length.
+         * @param {number} length - The desired length of the code.
+         * @returns {string} The randomly generated code.
+         */
+        function generateRandomCode(length) {
+            // Define the set of characters to use in the code
+            const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+            let result = '';
+            
+            // Loop for the specified length to build the code
+            for (let i = 0; i < length; i++) {
+                // Get a random character from the 'characters' string
+                const randomIndex = Math.floor(Math.random() * characters.length);
+                result += characters.charAt(randomIndex);
+            }
+            
+            return result;
+        }
+
+        // Add a click event listener to the button
+        generateBtn.addEventListener('click', () => {
+            // Generate a code with a length between 8 and 12 characters for variety
+            const codeLength = Math.floor(Math.random() * 5) + 8; // Generates a number from 8 to 12
+            const newCode = generateRandomCode(codeLength);
+            
+            // Get the current date and format it
+            const today = new Date();
+            const day = String(today.getDate()).padStart(2, '0');
+            const month = String(today.getMonth() + 1).padStart(2, '0'); // Months are 0-based
+            const year = today.getFullYear();
+            const formattedDate = `التاريخ: ${day}/${month}/${year}`;
+            
+            // Update the text content of the code and date display elements
+            codeDisplay.textContent = newCode;
+            dateDisplay.textContent = formattedDate;
+            
+            // Add a visual "pop" effect
+            codeDisplay.style.transform = 'scale(1.1)';
+            codeDisplay.style.color = '#10b981'; // Green color for the new code
+            setTimeout(() => {
+                codeDisplay.style.transform = 'scale(1.0)';
+                codeDisplay.style.color = '#a78bfa'; // Revert to purple after effect
+            }, 300);
+
+            // Show the congratulations message with a fade-in animation
+            congratulationsMessage.classList.add('active');
+        });
+
+    </script>
+
+</body>
+</html>
